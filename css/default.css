@@ -138,9 +138,8 @@ header.hero {
 }
 
 .about h2 {
-    max-width: fit-content;
+  max-width: fit-content;
 }
-
 
 .about p {
   max-width: 900px;
@@ -156,10 +155,10 @@ header.hero {
   margin: 2rem auto;
 }
 .about p:nth-child(3) {
-    transform: rotate(5deg);
+  transform: rotate(5deg);
 }
 .about p:nth-child(4) {
-    transform: rotate(-2.5deg);
+  transform: rotate(-2.5deg);
 }
 /* Push pin effect */
 .about p::before {
@@ -176,7 +175,7 @@ header.hero {
   box-shadow: 2px 2px 0 #000;
 }
 .about p:nth-child(3)::before {
-    background: var(--pale-blue);
+  background: var(--pale-blue);
 }
 
 .profile-pic {
@@ -197,6 +196,7 @@ section h2 {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 1.5rem;
+  color: var(--text-dark);
   background: var(--accent-yellow);
   display: inline-block;
   padding: 0.25rem 0.75rem;
@@ -209,7 +209,7 @@ section h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1rem;
-  margin-top: 2rem;
+  padding: 2.5rem;
 }
 
 .gallery img {
@@ -225,6 +225,16 @@ section h2 {
   transform: rotate(-3deg) scale(1.05);
 }
 
+.gallery-section {
+  background: var(--second-cyan);
+  color: var(--background-light);
+  border: 3px solid var(--border-dark);
+  box-shadow: 8px 8px var(--primary-pink);
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+
 /* BLOG POSTS */
 .blog-posts {
   display: grid;
@@ -239,6 +249,16 @@ section h2 {
   /* height: px; */
   padding: 1rem;
   box-shadow: 5px 5px 0 var(--primary-pink);
+}
+
+.post-title {
+  background: var(--pale-red);
+  color: var(--background-light);
+  border: 2px solid #050505;
+  box-shadow: 4px 4px 0 var(--border-dark);
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .post h3 {
@@ -260,7 +280,6 @@ section h2 {
   padding: 2rem;
   border-radius: 8px;
 }
-
 
 .facts ul {
   list-style: none;

@@ -1,10 +1,19 @@
 {
   "posts": [
     {
-      "title": "Hello World",
-      "path": "posts/hello-world.md",
-      "excerpt": "My first post about cats and windows.",
-      "date": "2025-09-21"
+      "title": "Cats Ate the Treats",
+      "excerpt": "Barnacle and Bean got into the stash of treats...",
+      "path": "posts/cats-ate-treats.md"
+    },
+    {
+      "title": "Top 5 Cat Toys of 2025",
+      "excerpt": "We tested a bunch of toys—here are the winners.",
+      "path": "posts/top-5-toys.md"
+    },
+    {
+      "title": "Morning Routine with Whiskers",
+      "excerpt": "From demanding breakfast to window bird-watching...",
+      "path": "posts/morning-routine.md"
     }
   ]
 }

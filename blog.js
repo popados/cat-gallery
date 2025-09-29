@@ -1,4 +1,4 @@
-// Fetch posts index and render list; render selected markdown post
+
 async function fetchJSON(path) {
     const res = await fetch(path);
     if (!res.ok) throw new Error('Failed to load ' + path);
@@ -8,23 +8,28 @@ async function fetchJSON(path) {
 function makePostItem(post) {
     const div = document.createElement('div');
     div.className = 'post-item';
+
     const a = document.createElement('a');
+    a.classList = 'post-title';
     a.href = '#';
     a.textContent = post.title;
     a.addEventListener('click', (e) => {
         e.preventDefault();
         loadPost(post.path);
     });
+
     const meta = document.createElement('div');
     meta.className = 'post-excerpt';
     meta.textContent = post.excerpt || '';
+
     div.appendChild(a);
     div.appendChild(meta);
     return div;
 }
 
 async function loadPost(path) {
-    const contentEl = document.getElementById('post-content');
+    const viewEl = document.getElementById('post-view');
+    const listEl = document.getElementById('posts-list');
     const titleEl = document.getElementById('post-title');
     const metaEl = document.getElementById('post-meta');
     const bodyEl = document.getElementById('post-body');
@@ -34,7 +39,8 @@ async function loadPost(path) {
         if (!res.ok) throw new Error('Post not found');
         const md = await res.text();
         const html = marked.parse(md);
-        // Simple front-matter parsing for title/date if present
+
+        // front matter parsing
         let title = '';
         const fmMatch = md.match(/^---\n([\s\S]*?)\n---/);
         if (fmMatch) {
@@ -44,13 +50,15 @@ async function loadPost(path) {
             if (titleMatch) title = titleMatch[1].replace(/\"/g,'').trim();
             metaEl.textContent = dateMatch ? dateMatch[1].trim() : '';
         } else {
-            title = path.split('/').pop();
+            title = path.split('/').pop().replace(/\.md$/, '');
+            title = title.replace(/-/g, ' ')
         }
-
+        console.log(title)
         titleEl.textContent = title;
         bodyEl.innerHTML = html;
-        document.getElementById('posts-list').style.display = 'none';
-        contentEl.style.display = '';
+
+        listEl.style.display = 'none';
+        viewEl.style.display = '';
     } catch (err) {
         alert('Could not load post: ' + err.message);
     }
@@ -58,18 +66,20 @@ async function loadPost(path) {
 
 async function init() {
     const listEl = document.getElementById('posts-list');
-    const contentEl = document.getElementById('post-content');
+    const viewEl = document.getElementById('post-view');
     const back = document.getElementById('back-to-list');
+
     back.addEventListener('click', (e)=>{
         e.preventDefault();
-        contentEl.style.display = 'none';
+        viewEl.style.display = 'none';
         listEl.style.display = '';
     });
 
     try {
         const index = await fetchJSON('posts/posts.json');
         index.posts.forEach(p => listEl.appendChild(makePostItem(p)));
-        // Optionally load a post if ?post=path is provided
+
+        // load ?post=path if provided
         const params = new URLSearchParams(location.search);
         const postParam = params.get('post');
         if (postParam) loadPost(postParam);

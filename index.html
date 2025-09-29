@@ -26,7 +26,6 @@
             <a href="#about">About</a>
             <a href="#gallery">Gallery</a>
             <a href="#blog">Blog</a>
-            <a href="/blog.html">Blog Page</a>
             <a href="#facts">Facts</a>
             <a href="#affiliate">Shop</a>
             <a href="#events">Events</a>
@@ -58,7 +57,7 @@
     </section>
 
     <!-- Gallery -->
-    <section id="gallery">
+    <section id="gallery" class="gallery-section">
         <h2>Gallery</h2>
         <div class="gallery">
             <img src="/img/cat-pictures/EAAF34D7-31D1-47B5-B01F-7F4860EBEF0F_1_105_c.jpeg" alt="Cat 1">
@@ -71,12 +70,36 @@
     </section>
 
     <!-- Blog -->
-    <section id="blog">
+<section id="blog">
+  <h2>Latest Blog Posts</h2>
+
+  <!-- Blog post list -->
+  <div id="posts-list" class="posts-list"></div>
+
+  <!-- Blog post content -->
+  <div id="post-view" class="blog-posts" style="display:none;">
+    <article class="post">
+      <h3 id="post-title"></h3>
+      <div id="post-meta" class="post-meta"></div>
+      <div id="post-body"></div>
+    </article>
+    <p><a id="back-to-list" href="#">← Back to list</a></p>
+  </div>
+</section>
+
+    <!-- <section id="blog">
         <h2>Latest Blog Posts</h2>
-        <div class="blog-posts">
+        <div id="posts-list" class="posts-list"></div>
+        <div class="blog-posts post-content" id="post-content" style="display:none;">
             <div class="post">
-                <h3>Cats Ate the Treats</h3>
-                <p>Barnacle and Bean got into the stash of treats. The entire bag is now empty. Three different types of treats. Greenies, Temptations, and these squeeze tubes.</p>
+                <article id="post-content" class="post-content" style="display:none">
+                    <h3 id="post-title">Cats Ate the Treats</h3>
+                    <div id="post-meta" class="post-meta"></div>
+                    <p id="post-body">Barnacle and Bean got into the stash of treats. The entire bag is now empty. Three different
+                        types of
+                        treats. Greenies, Temptations, and these squeeze tubes.</p>
+                   
+                </article>
             </div>
             <div class="post">
                 <h3>Top 5 Cat Toys of 2025</h3>
@@ -86,8 +109,9 @@
                 <h3>Morning Routine with Whiskers</h3>
                 <p>From demanding breakfast to window bird-watching, here’s how my cat starts the day.</p>
             </div>
+             <p><a id="back-to-list" href="#about">Back to list</a></p>
         </div>
-    </section>
+    </section> -->
 
     <!-- Cat Facts -->
     <section class="facts" id="facts">
@@ -128,6 +152,8 @@
     <footer id="footer">
         <p>© 2025 My Cat Blog 🐾 | All Rights Reserved</p>
     </footer>
+    <script src="blog.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
         const navToggle = document.querySelector(".menu-toggle");
         const navLinks = document.querySelector(".nav-links");
