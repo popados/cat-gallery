@@ -36,7 +36,7 @@ nav {
     var(--pale-blue) 50%
   );
   border-bottom: 4px solid #000;
-  display: flex;
+  /* display: flex; */
   justify-content: center;
   gap: 1rem;
   padding: 1rem;
@@ -396,6 +396,7 @@ footer {
 
 /* Responsive */
 @media (max-width: 914px) {
+  
   .nav-links {
     flex-direction: column;
     align-items: center;
@@ -406,6 +407,7 @@ footer {
   }
   .nav-links.show {
     display: flex;
+    background: none;
   }
   .nav-links a {
     width: 150px;
