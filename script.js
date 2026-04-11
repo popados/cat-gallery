@@ -16,8 +16,14 @@
         // Active link highlight on scroll
         const sections = document.querySelectorAll("section, header.hero");
         const links = document.querySelectorAll(".nav-links a");
-        
 
+        // Close mobile menu when a link is clicked
+        links.forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("show");
+            });
+        });
+        
 
         window.addEventListener("scroll", () => {
             let current = "";

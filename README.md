@@ -13,7 +13,14 @@
 
 ***
 
-### DayNum | x/x/20xx - Today
+### Day something I started this project awhile ago | 03/16/26 - Sunday
+
+- Need to add links to my favorite treats and toys
+- Create blog posts
+- Find events for cats
+- Maybe create a bio for each cat
+- Cat facts
+- Links to stories
 
 ***
 

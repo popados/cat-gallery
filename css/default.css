@@ -8,7 +8,7 @@
   --pale-blue: #30327c;
   --accent-yellow: #ffeb99;
   /* pale yellow */
-  --primary-yellow: antiquewhite;
+  --primary-yellow: rgb(122, 122, 122);
   /* pale yellow */
   --background-light: #fffaf5;
   --second-cyan: #2a2f50;
@@ -150,15 +150,15 @@ header.hero {
   border: 3px solid #000;
   display: inline-block;
   position: relative;
-  transform: rotate(-2deg);
+  transform: rotate(-1deg);
   box-shadow: 8px 8px 0 #000;
   margin: 2rem auto;
 }
 .about p:nth-child(3) {
-  transform: rotate(5deg);
+  transform: rotate(2deg);
 }
 .about p:nth-child(4) {
-  transform: rotate(-2.5deg);
+  transform: rotate(-1deg);
 }
 /* Push pin effect */
 .about p::before {
@@ -269,6 +269,68 @@ section h2 {
   display: inline-block;
   padding: 0.25rem 0.5rem;
   margin-bottom: 2rem;
+}
+
+/* CAT ARTICLES */
+.articles-section {
+  background: var(--second-cyan);
+  border: 3px solid var(--border-dark);
+  box-shadow: 8px 8px 0 var(--pale-red);
+  margin-bottom: 50px;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.article-card {
+  background: var(--primary-yellow);
+  border: 3px solid var(--primary-cyan);
+  box-shadow: 5px 5px 0 var(--primary-pink);
+  padding: 1rem;
+}
+
+.article-card h3 {
+  margin-bottom: 0.75rem;
+}
+
+.article-card h3 a {
+  color: var(--second-cyan);
+  text-decoration: none;
+  border-bottom: 2px solid var(--second-cyan);
+}
+
+.article-card h3 a:hover {
+  color: var(--primary-pink);
+  border-bottom-color: var(--primary-pink);
+}
+
+.article-reaction {
+  font-size: 1rem;
+}
+
+#back-to-list {
+  display: inline-block;
+  margin-top: 1rem;
+  background: var(--pale-blue);
+  color: whitesmoke;
+  padding: 0.5rem 1rem;
+  border: 3px solid var(--border-dark);
+  box-shadow: 4px 4px 0 var(--primary-pink);
+  text-decoration: none;
+}
+
+#back-to-list:hover {
+  display: inline-block;
+  margin-top: 1rem;
+  background: var(--primary-pink);
+  color: whitesmoke;
+  padding: 0.5rem 1rem;
+  border: 3px solid var(--border-dark);
+  box-shadow: 4px 4px 0 var(--pale-blue);
+  text-decoration: none;
 }
 
 /* CAT FACTS */
