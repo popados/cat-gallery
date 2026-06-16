@@ -5,19 +5,39 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Cat Blog - Posts</title>
     <link rel="stylesheet" href="css/default.css">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="blog.html">Blog</a>
-        
+    <nav id="nav">
+        <button class="menu-toggle" aria-label="Toggle Menu">☰ Menu</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="blog.html" class="active">Blog</a>
+        </div>
     </nav>
-    <p><a id="back-to-list" href="#">← Back to list</a></p>
 
+    <main>
+        <section id="blog">
+            <h2>All Blog Posts</h2>
+            <div id="posts-list" class="posts-list"></div>
 
+            <div id="post-view" class="blog-posts" style="display:none;">
+                <article class="post">
+                    <h3 id="post-title"></h3>
+                    <div id="post-meta" class="post-meta"></div>
+                    <div id="post-body"></div>
+                    <p><a id="back-to-list" href="#blog">← Back to list</a></p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <p>© 2025 My Cat Blog | All Rights Reserved</p>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
     <script src="blog.js"></script>
 </body>
 </html>

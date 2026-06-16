@@ -1,17 +1,13 @@
 
         const navToggle = document.querySelector(".menu-toggle");
         const navLinks = document.querySelector(".nav-links");
-        const backgroundNav = document.getElementById("nav");
 
-        // Change nav background on scroll
-        backgroundNav.addEventListener("click", (e) => {
-            e.oreventDefault();
-            backgroundNav.style.backgroundColor = "#ffffff00";
-        });
         // Toggle navigation menu on small screens
-        navToggle.addEventListener("click", () => {
-            navLinks.classList.toggle("show");
-        });
+        if (navToggle && navLinks) {
+            navToggle.addEventListener("click", () => {
+                navLinks.classList.toggle("show");
+            });
+        }
 
         // Active link highlight on scroll
         const sections = document.querySelectorAll("section, header.hero");
@@ -20,7 +16,9 @@
         // Close mobile menu when a link is clicked
         links.forEach(link => {
             link.addEventListener("click", () => {
-                navLinks.classList.remove("show");
+                if (navLinks) {
+                    navLinks.classList.remove("show");
+                }
             });
         });
         
@@ -52,41 +50,43 @@
 
         let currentIndex = 0;
 
-        function showImage(index) {
-            if (index < 0) index = galleryImages.length - 1;
-            if (index >= galleryImages.length) index = 0;
-            currentIndex = index;
-            lightboxImg.src = galleryImages[currentIndex].src;
-            lightboxImg.alt = galleryImages[currentIndex].alt;
+        // Open lightbox
+        if (lightbox && lightboxImg) {
+            galleryImages.forEach((img, index) => {
+                img.addEventListener("click", () => {
+                    lightbox.style.display = "block";
+                    showImage(index);
+                });
+            });
         }
 
-        // Open lightbox
-        galleryImages.forEach((img, index) => {
-            img.addEventListener("click", () => {
-                lightbox.style.display = "block";
-                showImage(index);
-            });
-        });
-
         // Close lightbox
-        lightboxClose.addEventListener("click", () => {
-            lightbox.style.display = "none";
-        });
+        if (lightboxClose && lightbox) {
+            lightboxClose.addEventListener("click", () => {
+                lightbox.style.display = "none";
+            });
+        }
 
         // Navigation
-        prevBtn.addEventListener("click", () => showImage(currentIndex - 1));
-        nextBtn.addEventListener("click", () => showImage(currentIndex + 1));
+        if (prevBtn) {
+            prevBtn.addEventListener("click", () => showImage(currentIndex - 1));
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener("click", () => showImage(currentIndex + 1));
+        }
 
         // Close when clicking outside image
-        lightbox.addEventListener("click", (e) => {
-            if (e.target === lightbox) {
-                lightbox.style.display = "none";
-            }
-        });
+        if (lightbox) {
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox) {
+                    lightbox.style.display = "none";
+                }
+            });
+        }
 
         // Keyboard controls
         window.addEventListener("keydown", (e) => {
-            if (lightbox.style.display === "block") {
+            if (lightbox && lightbox.style.display === "block") {
                 if (e.key === "Escape") {
                     lightbox.style.display = "none";
                 } else if (e.key === "ArrowLeft") {
@@ -104,5 +104,7 @@
             currentIndex = index;
             lightboxImg.src = galleryImages[currentIndex].src;
             lightboxImg.alt = galleryImages[currentIndex].alt;
-            captionText.textContent = galleryImages[currentIndex].alt || "";
+            if (captionText) {
+                captionText.textContent = galleryImages[currentIndex].alt || "";
+            }
         }
